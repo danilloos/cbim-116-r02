@@ -1,0 +1,384 @@
+{
+ "documentos": [
+  {
+   "id": "requerimento",
+   "nome": "Requerimento",
+   "etapas": {
+    "PAV": "obrigatorio",
+    "PEP": "obrigatorio",
+    "REG": "obrigatorio"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Identifica o interessado, a intervenção, a rodovia, o km, o sentido e o município. No PEP, não precisa repetir se for continuidade do mesmo processo."
+  },
+  {
+   "id": "ficha_cadastral",
+   "nome": "Ficha cadastral",
+   "etapas": {
+    "PAV": "obrigatorio",
+    "PEP": "obrigatorio",
+    "REG": "obrigatorio"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Reapresente só se os dados mudaram."
+  },
+  {
+   "id": "documentos_interessado",
+   "nome": "Documentos do interessado (pessoa física ou jurídica)",
+   "etapas": {
+    "PAV": "obrigatorio",
+    "PEP": "obrigatorio",
+    "REG": "obrigatorio"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "CPF ou CNPJ, atos constitutivos e prova de representação, conforme o caso."
+  },
+  {
+   "id": "procuracao",
+   "nome": "Procuração",
+   "etapas": {
+    "PAV": "quando_aplicavel",
+    "PEP": "quando_aplicavel",
+    "REG": "quando_aplicavel"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Necessária quando o pedido for feito por representante."
+  },
+  {
+   "id": "memorial_simplificado",
+   "nome": "Memorial ou relatório técnico simplificado",
+   "etapas": {
+    "PAV": "obrigatorio",
+    "PEP": "nao_exigido",
+    "REG": "nao_exigido"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Descreve a intervenção o bastante para a análise preliminar."
+  },
+  {
+   "id": "croqui",
+   "nome": "Croqui de situação e implantação",
+   "etapas": {
+    "PAV": "obrigatorio",
+    "PEP": "nao_exigido",
+    "REG": "quando_aplicavel"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "É o documento central da viabilidade. Mostra onde fica a intervenção e como ela será."
+  },
+  {
+   "id": "kmz_preliminar",
+   "nome": "KMZ ou KML preliminar",
+   "etapas": {
+    "PAV": "obrigatorio",
+    "PEP": "nao_exigido",
+    "REG": "nao_exigido"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Na viabilidade, marca a localização preliminar da intervenção. No projeto, o arquivo definitivo tem linha própria. Na regularização, deve bater com o as built ou com o cadastro da ocupação existente."
+  },
+  {
+   "id": "registro_fotografico",
+   "nome": "Registro fotográfico do local",
+   "etapas": {
+    "PAV": "obrigatorio",
+    "PEP": "quando_aplicavel",
+    "REG": "obrigatorio"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "No PEP, use quando ajudar a contextualizar o local."
+  },
+  {
+   "id": "estudo_preliminar",
+   "nome": "Estudo preliminar ou concepção",
+   "etapas": {
+    "PAV": "quando_aplicavel",
+    "PEP": "nao_exigido",
+    "REG": "nao_exigido"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Para intervenção cuja viabilidade não se resolve só com o croqui."
+  },
+  {
+   "id": "manifestacao_viabilidade",
+   "nome": "Manifestação de viabilidade emitida pela Concessionária",
+   "etapas": {
+    "PAV": "nao_exigido",
+    "PEP": "obrigatorio",
+    "REG": "nao_exigido"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Serve de referência para elaborar o projeto executivo."
+  },
+  {
+   "id": "levantamento_topografico",
+   "nome": "Levantamento topográfico",
+   "etapas": {
+    "PAV": "nao_exigido",
+    "PEP": "quando_aplicavel",
+    "REG": "quando_aplicavel"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Mostra a situação existente e dá base ao projeto. Georreferenciado em SIRGAS 2000, UTM. Exigido conforme a tipologia."
+  },
+  {
+   "id": "memorial_descritivo",
+   "nome": "Memorial descritivo completo",
+   "etapas": {
+    "PAV": "nao_exigido",
+    "PEP": "obrigatorio",
+    "REG": "obrigatorio"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Descreve a intervenção em detalhe técnico."
+  },
+  {
+   "id": "projeto_executivo",
+   "nome": "Projeto executivo",
+   "etapas": {
+    "PAV": "nao_exigido",
+    "PEP": "obrigatorio",
+    "REG": "quando_aplicavel"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Conjunto completo conforme a natureza da intervenção. Na regularização, pode ser exigido para adequar a ocupação existente."
+  },
+  {
+   "id": "projeto_as_built",
+   "nome": "Projeto ou as built",
+   "etapas": {
+    "PAV": "nao_exigido",
+    "PEP": "quando_aplicavel",
+    "REG": "quando_aplicavel"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Para ocupação existente, apresente quando houver ou quando a Concessionária pedir. Sem ele, entregue a documentação técnica disponível da ocupação."
+  },
+  {
+   "id": "planta_geral",
+   "nome": "Planta geral georreferenciada",
+   "etapas": {
+    "PAV": "nao_exigido",
+    "PEP": "obrigatorio",
+    "REG": "obrigatorio"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Coordenadas UTM, SIRGAS 2000."
+  },
+  {
+   "id": "plantas_perfis_cortes",
+   "nome": "Plantas, perfis, cortes e detalhes",
+   "etapas": {
+    "PAV": "nao_exigido",
+    "PEP": "obrigatorio",
+    "REG": "quando_aplicavel"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Conforme a tipologia e a complexidade."
+  },
+  {
+   "id": "kmz_definitivo",
+   "nome": "KMZ ou KML definitivo",
+   "etapas": {
+    "PAV": "nao_exigido",
+    "PEP": "obrigatorio",
+    "REG": "obrigatorio"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Delimita o traçado da intervenção pretendida."
+  },
+  {
+   "id": "memoria_calculo",
+   "nome": "Memória de cálculo",
+   "etapas": {
+    "PAV": "nao_exigido",
+    "PEP": "quando_aplicavel",
+    "REG": "quando_aplicavel"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Quando for preciso para dimensionar ou verificar a solução."
+  },
+  {
+   "id": "especificacoes_tecnicas",
+   "nome": "Especificações técnicas",
+   "etapas": {
+    "PAV": "nao_exigido",
+    "PEP": "quando_aplicavel",
+    "REG": "quando_aplicavel"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Conforme a natureza da intervenção."
+  },
+  {
+   "id": "estudos_especificos",
+   "nome": "Estudos técnicos específicos",
+   "etapas": {
+    "PAV": "nao_exigido",
+    "PEP": "quando_aplicavel",
+    "REG": "quando_aplicavel"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Tráfego, drenagem, geotecnia, estruturas, interferências e outros, quando couberem."
+  },
+  {
+   "id": "art_rrt_trt",
+   "nome": "ART, RRT ou TRT de projeto ou levantamento",
+   "etapas": {
+    "PAV": "nao_exigido",
+    "PEP": "obrigatorio",
+    "REG": "obrigatorio"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Compatível com as atividades técnicas feitas. A responsabilidade técnica da execução entra quando houver obra ou serviço a executar."
+  },
+  {
+   "id": "licenca_ambiental",
+   "nome": "Licença, autorização ambiental ou documento equivalente",
+   "etapas": {
+    "PAV": "nao_exigido",
+    "PEP": "quando_aplicavel",
+    "REG": "quando_aplicavel"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Conforme a natureza da intervenção e a legislação aplicável."
+  },
+  {
+   "id": "cronograma_fisico",
+   "nome": "Cronograma físico de execução",
+   "etapas": {
+    "PAV": "nao_exigido",
+    "PEP": "obrigatorio",
+    "REG": "quando_aplicavel"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Para intervenção que ainda será executada."
+  },
+  {
+   "id": "metodologia_executiva",
+   "nome": "Metodologia ou plano executivo",
+   "etapas": {
+    "PAV": "nao_exigido",
+    "PEP": "obrigatorio",
+    "REG": "quando_aplicavel"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Pode fazer parte do memorial descritivo."
+  },
+  {
+   "id": "sinalizacao_obra",
+   "nome": "Projeto ou plano de sinalização de obras",
+   "etapas": {
+    "PAV": "nao_exigido",
+    "PEP": "quando_aplicavel",
+    "REG": "quando_aplicavel"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Quando a obra interferir no tráfego ou na operação."
+  },
+  {
+   "id": "documentacao_ocupacao_existente",
+   "nome": "Documentação técnica disponível da ocupação existente",
+   "etapas": {
+    "PAV": "nao_exigido",
+    "PEP": "nao_exigido",
+    "REG": "obrigatorio"
+   },
+   "modalidades": [
+    "todas"
+   ],
+   "obs": "Projetos, desenhos, plantas, cadastros, autorizações e aprovações anteriores, entre outros."
+  },
+  {
+   "id": "estudo_trafego",
+   "nome": "Estudo de tráfego",
+   "etapas": {
+    "PAV": "nao_exigido",
+    "PEP": "quando_aplicavel",
+    "REG": "quando_aplicavel"
+   },
+   "modalidades": [
+    "novo_acesso",
+    "reg_acesso"
+   ],
+   "obs": "Exigido quando o empreendimento for polo gerador de tráfego ou quando a Concessionária pedir. Traz geração e distribuição de viagens, capacidade, nível de serviço, impactos e medidas de mitigação."
+  },
+  {
+   "id": "estudo_geometrico_acesso",
+   "nome": "Estudo geométrico do acesso",
+   "etapas": {
+    "PAV": "nao_exigido",
+    "PEP": "obrigatorio",
+    "REG": "quando_aplicavel"
+   },
+   "modalidades": [
+    "novo_acesso",
+    "reg_acesso"
+   ],
+   "obs": "Plantas, perfis e seções que permitam verificar os parâmetros do manual de acessos do DNIT: visibilidade, entrelaçamento, distância entre acessos e faixas de aceleração e desaceleração."
+  },
+  {
+   "id": "projeto_eletrico_iluminacao",
+   "nome": "Projeto elétrico e de iluminação",
+   "etapas": {
+    "PAV": "nao_exigido",
+    "PEP": "quando_aplicavel",
+    "REG": "quando_aplicavel"
+   },
+   "modalidades": [
+    "novo_totem",
+    "reg_totem"
+   ],
+   "obs": "Exigido quando o totem ou painel tiver iluminação ou componentes elétricos. Informe o tipo de iluminação, a alimentação e a potência."
+  }
+ ]
+}

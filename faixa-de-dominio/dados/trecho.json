@@ -1,0 +1,42 @@
+{
+ "rodovias": [
+  {
+   "id": "BR-116/PE",
+   "km_min": 25.7,
+   "km_max": 91.6
+  },
+  {
+   "id": "BR-116/BA",
+   "km_min": 0,
+   "km_max": 428.9
+  },
+  {
+   "id": "BR-324/BA",
+   "km_min": 512.5,
+   "km_max": 519.7
+  }
+ ],
+ "municipios": [
+  "Belém do São Francisco",
+  "Cabrobó",
+  "Salgueiro",
+  "Abaré",
+  "Araci",
+  "Canudos",
+  "Chorrochó",
+  "Euclides da Cunha",
+  "Feira de Santana",
+  "Lamarão",
+  "Macururé",
+  "Quijingue",
+  "Santa Bárbara",
+  "Serrinha",
+  "Teofilândia",
+  "Tucano"
+ ],
+ "lados": [
+  "Leste",
+  "Oeste",
+  "Ambos"
+ ]
+}

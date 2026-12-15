@@ -1,0 +1,467 @@
+{
+ "versao": "R00",
+ "data": "2026-11-05",
+ "observacao": "Definições em linguagem simples para os tooltips do site. Conferidas com a Res. ANTT 6.000/2022, as Portarias SUROD 12, 13 e 111/2025, o PER e o Manual IPR-728/2024. Sem prazos nem valores: estes ficam nas seções do site.",
+ "termos": [
+  {
+   "id": "faixa-de-dominio",
+   "termo": "faixa de domínio",
+   "sigla": null,
+   "variantes": [
+    "faixas de domínio"
+   ],
+   "definicao": "Área ao longo da rodovia que inclui pista, acostamentos, canteiros, sinalização e a faixa lateral de segurança, até o alinhamento das cercas que a separam dos imóveis vizinhos.",
+   "ver_tambem": [
+    "area-nao-edificante",
+    "interferencia"
+   ],
+   "fonte": "Res. ANTT 6.000/2022, art. 1º, parágrafo único, IX"
+  },
+  {
+   "id": "pit",
+   "termo": "Projeto de Interesse de Terceiros",
+   "sigla": "PIT",
+   "variantes": [
+    "projetos de interesse de terceiros",
+    "projeto de interesse de terceiro"
+   ],
+   "definicao": "Pedido de uma pessoa ou empresa para usar a faixa de domínio ou outro bem da concessão em obra própria. A autorização pode ser revogada por interesse público e a obra é por conta e risco do interessado.",
+   "ver_tambem": [
+    "pav",
+    "pep",
+    "cpeu"
+   ],
+   "fonte": "Res. ANTT 6.000/2022, art. 1º, parágrafo único, XVIII"
+  },
+  {
+   "id": "pav",
+   "termo": "Análise de Viabilidade",
+   "sigla": "PAV",
+   "variantes": [
+    "análise de viabilidade"
+   ],
+   "definicao": "Primeira etapa da análise técnica. A concessionária avalia se a intervenção cabe no local indicado, sem exigir o projeto executivo completo. Tem preço próprio.",
+   "ver_tambem": [
+    "pep",
+    "projeto-executivo"
+   ],
+   "fonte": null
+  },
+  {
+   "id": "pep",
+   "termo": "Exame de Projeto",
+   "sigla": "PEP",
+   "variantes": [
+    "exame de projeto"
+   ],
+   "definicao": "Segunda etapa da análise técnica. A concessionária analisa o projeto executivo da intervenção considerada viável e confere se ele segue as normas. Tem preço próprio.",
+   "ver_tambem": [
+    "pav",
+    "projeto-executivo",
+    "reanalise"
+   ],
+   "fonte": null
+  },
+  {
+   "id": "cpeu",
+   "termo": "Contrato de Permissão Especial de Uso",
+   "sigla": "CPEU",
+   "variantes": [
+    "contrato de permissão especial de uso"
+   ],
+   "definicao": "Contrato entre a concessionária e o interessado, assinado depois da autorização do projeto. Define as obrigações de cada parte na obra e no uso da faixa de domínio.",
+   "ver_tambem": [
+    "pit",
+    "autorizacao",
+    "decisao-surod"
+   ],
+   "fonte": "Res. ANTT 6.000/2022, art. 68"
+  },
+  {
+   "id": "art-rrt",
+   "termo": "Responsabilidade técnica",
+   "sigla": "ART",
+   "variantes": [
+    "RRT",
+    "TRT",
+    "anotação de responsabilidade técnica"
+   ],
+   "definicao": "Registro no conselho profissional que identifica quem responde pelo projeto ou pela obra. A ART é do Crea, a RRT é do CAU e o TRT é dos conselhos de técnicos.",
+   "ver_tambem": [
+    "projeto-executivo"
+   ],
+   "fonte": "Lei 6.496/1977 (ART); Lei 12.378/2010 (RRT)"
+  },
+  {
+   "id": "vgd",
+   "termo": "Viagens geradas por dia",
+   "sigla": "VGD",
+   "variantes": [
+    "viagens geradas por dia",
+    "volume de viagens geradas por dia"
+   ],
+   "definicao": "Número de viagens que um empreendimento produz por dia. Define o porte do acesso e, por isso, o enquadramento e o preço do pedido.",
+   "ver_tambem": [
+    "pgt",
+    "acesso-particular"
+   ],
+   "fonte": "Manual IPR-728/2024 (DNIT)"
+  },
+  {
+   "id": "pgt",
+   "termo": "Polo gerador de tráfego",
+   "sigla": "PGT",
+   "variantes": [
+    "polo gerador de tráfego",
+    "polos geradores de tráfego",
+    "polo gerador de viagens"
+   ],
+   "definicao": "Empreendimento que atrai ou produz muitas viagens e pode afetar o tráfego da rodovia. Nesses casos, a concessionária pode exigir estudo de tráfego.",
+   "ver_tambem": [
+    "vgd"
+   ],
+   "fonte": "Res. ANTT 6.000/2022, art. 70"
+  },
+  {
+   "id": "sirgas-2000",
+   "termo": "SIRGAS 2000",
+   "sigla": null,
+   "variantes": [
+    "SIRGAS"
+   ],
+   "definicao": "Sistema de referência de coordenadas oficial do Brasil. O projeto usa SIRGAS 2000 para que a localização da obra coincida com a da rodovia e da faixa de domínio.",
+   "ver_tambem": [
+    "utm",
+    "kmz-kml"
+   ],
+   "fonte": "Resolução IBGE (PR) 1/2005"
+  },
+  {
+   "id": "utm",
+   "termo": "UTM",
+   "sigla": "UTM",
+   "variantes": [
+    "Universal Transversa de Mercator"
+   ],
+   "definicao": "Sistema de coordenadas planas, em metros, dividido em fusos. O projeto informa a posição da obra em UTM, no fuso do local, para marcá-la com precisão.",
+   "ver_tambem": [
+    "sirgas-2000",
+    "kmz-kml"
+   ],
+   "fonte": null
+  },
+  {
+   "id": "decisao-surod",
+   "termo": "Decisão SUROD",
+   "sigla": null,
+   "variantes": [
+    "decisão SUROD",
+    "decisão da SUROD"
+   ],
+   "definicao": "Ato da Superintendência de Infraestrutura Rodoviária, da ANTT, que autoriza previamente o projeto de interesse de terceiro. É obrigatório em todo pedido e vale como base para o CPEU.",
+   "ver_tambem": [
+    "surod",
+    "autorizacao",
+    "cpeu"
+   ],
+   "fonte": "Res. ANTT 6.000/2022, art. 67"
+  },
+  {
+   "id": "autorizacao",
+   "termo": "autorização",
+   "sigla": null,
+   "variantes": [
+    "autorizações"
+   ],
+   "definicao": "Ato da Superintendência da ANTT, obrigatório em todo projeto de interesse de terceiro. Sai publicado na página da ANTT e em extrato no Diário Oficial, e pode trazer condições.",
+   "ver_tambem": [
+    "decisao-surod",
+    "autorizacao-tacita",
+    "cpeu"
+   ],
+   "fonte": "Res. ANTT 6.000/2022, art. 67"
+  },
+  {
+   "id": "autorizacao-tacita",
+   "termo": "autorização tácita",
+   "sigla": null,
+   "variantes": [
+    "autorizações tácitas"
+   ],
+   "definicao": "Autorização que se configura quando a Superintendência não se manifesta no prazo legal. Permite à concessionária celebrar o CPEU com o interessado.",
+   "ver_tambem": [
+    "autorizacao",
+    "cpeu"
+   ],
+   "fonte": "Res. ANTT 6.000/2022, art. 67, § 6º"
+  },
+  {
+   "id": "surod",
+   "termo": "Superintendência de Infraestrutura Rodoviária",
+   "sigla": "SUROD",
+   "variantes": [
+    "Superintendência de Infraestrutura Rodoviária"
+   ],
+   "definicao": "Área da ANTT responsável pelas rodovias concedidas. Emite a autorização prévia de todo projeto de interesse de terceiro e as portarias com os procedimentos de análise.",
+   "ver_tambem": [
+    "decisao-surod",
+    "autorizacao",
+    "antt"
+   ],
+   "fonte": "Portaria SUROD 13/2025"
+  },
+  {
+   "id": "antt",
+   "termo": "Agência Nacional de Transportes Terrestres",
+   "sigla": "ANTT",
+   "variantes": [
+    "Agência Nacional de Transportes Terrestres"
+   ],
+   "definicao": "Agência federal que regula e fiscaliza as concessões de rodovias federais. Decide os pedidos que dependem de autorização dela, como a abertura de novos acessos.",
+   "ver_tambem": [
+    "decisao-surod",
+    "concessionaria"
+   ],
+   "fonte": "Contrato de Concessão nº 1/2026, cl. 6.2.9"
+  },
+  {
+   "id": "area-nao-edificante",
+   "termo": "área não edificante",
+   "sigla": null,
+   "variantes": [
+    "áreas não edificantes",
+    "faixa não edificável",
+    "área não edificável"
+   ],
+   "definicao": "Faixa de pelo menos 15 metros de cada lado da faixa de domínio, onde a lei proíbe construir, mesmo em terreno particular.",
+   "ver_tambem": [
+    "faixa-de-dominio"
+   ],
+   "fonte": "Lei 6.766/1979, art. 4º"
+  },
+  {
+   "id": "as-built",
+   "termo": "as built",
+   "sigla": null,
+   "variantes": [
+    "as-built",
+    "projeto as built"
+   ],
+   "definicao": "Projeto que mostra a obra como ela foi realmente executada, com as mudanças feitas durante a construção. É entregue ao fim da obra.",
+   "ver_tambem": [
+    "projeto-executivo",
+    "regularizacao"
+   ],
+   "fonte": null
+  },
+  {
+   "id": "regularizacao",
+   "termo": "regularização",
+   "sigla": null,
+   "variantes": [
+    "regularizações"
+   ],
+   "definicao": "Pedido para ocupação, acesso ou instalação que já existe na faixa de domínio e ainda não tem autorização. A documentação mostra o que está construído.",
+   "ver_tambem": [
+    "as-built",
+    "pit"
+   ],
+   "fonte": null
+  },
+  {
+   "id": "acesso-particular",
+   "termo": "acesso particular",
+   "sigla": null,
+   "variantes": [
+    "acessos particulares"
+   ],
+   "definicao": "Entrada para a rodovia aberta por pessoa ou empresa privada, para propriedade, posto, loteamento, indústria ou comércio. A calculadora do site vale para este tipo de acesso.",
+   "ver_tambem": [
+    "acesso-publico",
+    "vgd"
+   ],
+   "fonte": null
+  },
+  {
+   "id": "acesso-publico",
+   "termo": "acesso público",
+   "sigla": null,
+   "variantes": [
+    "acessos públicos"
+   ],
+   "definicao": "Acesso aberto por município, Estado ou União. Tem análise específica e não entra na calculadora de preços.",
+   "ver_tambem": [
+    "acesso-particular"
+   ],
+   "fonte": null
+  },
+  {
+   "id": "interferencia",
+   "termo": "interferência",
+   "sigla": null,
+   "variantes": [
+    "interferências"
+   ],
+   "definicao": "Rede ou estrutura pública ou privada, aérea, na superfície ou subterrânea, que pode atrapalhar a obra ou ser atingida por ela. Exemplos: cabo, duto e poste.",
+   "ver_tambem": [
+    "faixa-de-dominio"
+   ],
+   "fonte": "Res. ANTT 6.000/2022, art. 1º, parágrafo único, XI"
+  },
+  {
+   "id": "kmz-kml",
+   "termo": "KMZ e KML",
+   "sigla": "KMZ",
+   "variantes": [
+    "KML",
+    "KMZ ou KML"
+   ],
+   "definicao": "Arquivos de mapa, abertos no Google Earth, que mostram a localização exata da obra sobre a rodovia. O KMZ é o KML compactado.",
+   "ver_tambem": [
+    "sirgas-2000",
+    "utm"
+   ],
+   "fonte": null
+  },
+  {
+   "id": "projeto-executivo",
+   "termo": "projeto executivo",
+   "sigla": null,
+   "variantes": [
+    "projetos executivos"
+   ],
+   "definicao": "Conjunto de desenhos, especificações e detalhes necessário e suficiente para executar a obra por completo.",
+   "ver_tambem": [
+    "memorial-descritivo",
+    "pep"
+   ],
+   "fonte": "Res. ANTT 6.000/2022, art. 1º, parágrafo único, XIX"
+  },
+  {
+   "id": "memorial-descritivo",
+   "termo": "memorial descritivo",
+   "sigla": null,
+   "variantes": [
+    "memoriais descritivos"
+   ],
+   "definicao": "Texto que descreve o projeto: o que será feito, onde, como, com quais materiais e normas. Complementa os desenhos.",
+   "ver_tambem": [
+    "projeto-executivo"
+   ],
+   "fonte": null
+  },
+  {
+   "id": "concessionaria",
+   "termo": "concessionária",
+   "sigla": null,
+   "variantes": [
+    "concessionárias"
+   ],
+   "definicao": "Empresa que administra o trecho por contrato com a ANTT. A Concessionária 116 Sertões S.A. cuida da faixa de domínio e analisa os pedidos de terceiros.",
+   "ver_tambem": [
+    "antt",
+    "faixa-de-dominio"
+   ],
+   "fonte": "Contrato de Concessão nº 1/2026, cl. 6.2"
+  },
+  {
+   "id": "requerente",
+   "termo": "requerente",
+   "sigla": null,
+   "variantes": [
+    "requerentes",
+    "interessado",
+    "interessados",
+    "interessada"
+   ],
+   "definicao": "Pessoa ou empresa que faz o pedido. Também chamada de interessado. Assina o requerimento e a declaração de veracidade.",
+   "ver_tambem": [
+    "pit"
+   ],
+   "fonte": null
+  },
+  {
+   "id": "marcos-km-snv",
+   "termo": "marcos de km e SNV",
+   "sigla": "SNV",
+   "variantes": [
+    "marcos de km",
+    "marcos quilométricos",
+    "marcos à margem da pista"
+   ],
+   "definicao": "Os marcos de km são placas à margem da pista que mostram a quilometragem. O SNV (Sistema Nacional de Viação) é a base oficial do DNIT que numera as rodovias e seus trechos.",
+   "ver_tambem": [
+    "faixa-de-dominio"
+   ],
+   "fonte": null
+  },
+  {
+   "id": "analise-preliminar",
+   "termo": "análise preliminar",
+   "sigla": null,
+   "variantes": [
+    "análises preliminares"
+   ],
+   "definicao": "Primeira conferência do pedido pela Engenharia da concessionária. Vê se o pedido está completo, confirma o enquadramento e informa se há cobrança.",
+   "ver_tambem": [
+    "pav",
+    "reanalise"
+   ],
+   "fonte": null
+  },
+  {
+   "id": "reanalise",
+   "termo": "reanálise",
+   "sigla": null,
+   "variantes": [
+    "reanálises"
+   ],
+   "definicao": "Nova análise do mesmo projeto, depois que o interessado corrige as pendências apontadas. O preço pago cobre a análise inicial e até 2 reanálises.",
+   "ver_tambem": [
+    "pav",
+    "pep"
+   ],
+   "fonte": null
+  },
+  {
+   "id": "boleto",
+   "termo": "boleto",
+   "sigla": null,
+   "variantes": [
+    "boletos"
+   ],
+   "definicao": "Cobrança da análise, emitida pelo Financeiro e enviada ao e-mail de cobrança do pedido. O prazo só vale com o boleto pago. Boleto vencido sem pagamento cancela o processo.",
+   "ver_tambem": [
+    "pav",
+    "pep",
+    "reanalise"
+   ],
+   "fonte": null
+  },
+  {
+   "id": "dia-util",
+   "termo": "dia útil",
+   "sigla": null,
+   "variantes": [
+    "dias úteis"
+   ],
+   "definicao": "Dia que não é sábado, domingo, feriado nem dia sem expediente na 116 Sertões (segunda e terça-feira de Carnaval e Corpus Christi).",
+   "ver_tambem": [],
+   "fonte": null
+  },
+  {
+   "id": "pendencia",
+   "termo": "pendência",
+   "sigla": null,
+   "variantes": [
+    "pendências"
+   ],
+   "definicao": "Ajuste ou documento que a Engenharia pede ao requerente. Responda pelo formulário Responder pendência do site, com o protocolo e o e-mail do pedido.",
+   "ver_tambem": [
+    "requerente",
+    "reanalise"
+   ],
+   "fonte": null
+  }
+ ]
+}

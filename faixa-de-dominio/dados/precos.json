@@ -1,0 +1,281 @@
+{
+ "versao": "R00",
+ "data_base": "2026-07",
+ "fonte": "SICRO Bahia 2026-07, sem desoneração",
+ "moeda": "BRL",
+ "bdi": 0.3432,
+ "custo_hora_equipe": 531.9709,
+ "carencia": {
+  "ativa": true,
+  "isento_ate": "2027-04-30",
+  "cobranca_desde": "2027-05-01",
+  "texto": "Pedidos protocolados até 30/04/2027 ficam isentos do preço de análise."
+ },
+ "analises_incluidas": 3,
+ "modalidades": [
+  {
+   "id": "novo_acesso",
+   "nome": "Novo acesso",
+   "orientacao": "Selecione o tipo de acesso pelo volume de viagens geradas por dia (VGD) do empreendimento.",
+   "obs": "Esta calculadora vale para acessos particulares. Acessos públicos (municípios, Estado, União) têm análise específica.",
+   "enquadramentos": [
+    {
+     "id": "A1",
+     "texto": "A1 - Baixo impacto - até 10 viagens geradas por dia (Tipo A)",
+     "horas_pav": 3,
+     "horas_pep": 5,
+     "pav": 1595.91,
+     "pep": 2659.85,
+     "total": 4255.76
+    },
+    {
+     "id": "A2",
+     "texto": "A2 - Baixo e médio impacto - de 11 a 100 viagens por dia (Tipos B, C, D e E)",
+     "horas_pav": 4,
+     "horas_pep": 7,
+     "pav": 2127.88,
+     "pep": 3723.8,
+     "total": 5851.68
+    },
+    {
+     "id": "A3_300",
+     "texto": "A3 - Médio e alto impacto - de 101 a 300 viagens por dia (Tipo F)",
+     "horas_pav": 8,
+     "horas_pep": 10,
+     "pav": 4255.77,
+     "pep": 5319.71,
+     "total": 9575.48
+    },
+    {
+     "id": "A3_mais",
+     "texto": "A3 - Médio e alto impacto - acima de 300 viagens por dia (Tipo F)",
+     "horas_pav": 10,
+     "horas_pep": 14,
+     "pav": 5319.71,
+     "pep": 7447.59,
+     "total": 12767.3
+    }
+   ]
+  },
+  {
+   "id": "reg_acesso",
+   "nome": "Regularização de acesso",
+   "orientacao": "Selecione o tipo de acesso pelo VGD.",
+   "obs": "Vale para acessos particulares.",
+   "enquadramentos": [
+    {
+     "id": "A1",
+     "texto": "A1 - Baixo impacto - até 10 viagens por dia (Tipo A)",
+     "horas_pav": 0,
+     "horas_pep": 2,
+     "pav": 0.0,
+     "pep": 1063.94,
+     "total": 1063.94
+    },
+    {
+     "id": "A2",
+     "texto": "A2 - Baixo e médio impacto - de 11 a 100 viagens por dia",
+     "horas_pav": 0,
+     "horas_pep": 5,
+     "pav": 0.0,
+     "pep": 2659.85,
+     "total": 2659.85
+    },
+    {
+     "id": "A3_300",
+     "texto": "A3 - Médio e alto impacto - de 101 a 300 viagens por dia",
+     "horas_pav": 0,
+     "horas_pep": 7,
+     "pav": 0.0,
+     "pep": 3723.8,
+     "total": 3723.8
+    },
+    {
+     "id": "A3_mais",
+     "texto": "A3 - Médio e alto impacto - acima de 300 viagens por dia",
+     "horas_pav": 0,
+     "horas_pep": 8,
+     "pav": 0.0,
+     "pep": 4255.77,
+     "total": 4255.77
+    }
+   ]
+  },
+  {
+   "id": "nova_ocupacao",
+   "nome": "Nova ocupação",
+   "orientacao": "Selecione o tipo de ocupação mais próximo da intervenção.",
+   "obs": "O enquadramento é inicial e pode ser revisto na análise técnica.",
+   "enquadramentos": [
+    {
+     "id": "O1",
+     "texto": "O1 - Estruturas simples - mobiliário urbano, ponto de ônibus, bicicletário",
+     "horas_pav": 5,
+     "horas_pep": 9,
+     "pav": 2659.85,
+     "pep": 4787.74,
+     "total": 7447.59
+    },
+    {
+     "id": "O2",
+     "texto": "O2 - Redes lineares - água, esgoto, drenagem, gás, fibra",
+     "horas_pav": 7,
+     "horas_pep": 11,
+     "pav": 3723.8,
+     "pep": 5851.68,
+     "total": 9575.48
+    },
+    {
+     "id": "O3",
+     "texto": "O3 - Redes e equipamentos - energia, postes, torres, iluminação, ERB, câmeras, ITS",
+     "horas_pav": 9,
+     "horas_pep": 16,
+     "pav": 4787.74,
+     "pep": 8511.53,
+     "total": 13299.27
+    },
+    {
+     "id": "O4",
+     "texto": "O4 - Obras especiais - OAE, passarela, galeria, contenção",
+     "horas_pav": 10,
+     "horas_pep": 34,
+     "pav": 5319.71,
+     "pep": 18087.01,
+     "total": 23406.72
+    }
+   ]
+  },
+  {
+   "id": "reg_ocupacao",
+   "nome": "Regularização de ocupação",
+   "orientacao": "Selecione o tipo de ocupação.",
+   "obs": "A regularização vale só para ocupações passíveis de regularização, a critério técnico da Concessionária.",
+   "enquadramentos": [
+    {
+     "id": "O1",
+     "texto": "O1 - Estruturas simples",
+     "horas_pav": 0,
+     "horas_pep": 4,
+     "pav": 0.0,
+     "pep": 2127.88,
+     "total": 2127.88
+    },
+    {
+     "id": "O2",
+     "texto": "O2 - Redes lineares",
+     "horas_pav": 0,
+     "horas_pep": 7,
+     "pav": 0.0,
+     "pep": 3723.8,
+     "total": 3723.8
+    },
+    {
+     "id": "O3",
+     "texto": "O3 - Redes e equipamentos",
+     "horas_pav": 0,
+     "horas_pep": 10,
+     "pav": 0.0,
+     "pep": 5319.71,
+     "total": 5319.71
+    },
+    {
+     "id": "O4",
+     "texto": "O4 - Obras especiais",
+     "horas_pav": 0,
+     "horas_pep": 12,
+     "pav": 0.0,
+     "pep": 6383.65,
+     "total": 6383.65
+    }
+   ]
+  },
+  {
+   "id": "novo_totem",
+   "nome": "Novo totem ou publicidade",
+   "orientacao": "Selecione o tipo de totem ou painel.",
+   "obs": "O enquadramento é inicial e pode ser revisto na análise técnica.",
+   "enquadramentos": [
+    {
+     "id": "P1",
+     "texto": "P1 - Baixa complexidade - totem de condomínio ou de identificação",
+     "horas_pav": 2,
+     "horas_pep": 4,
+     "pav": 1063.94,
+     "pep": 2127.88,
+     "total": 3191.82
+    },
+    {
+     "id": "P2",
+     "texto": "P2 - Média complexidade - outdoor, painel simples, letreiro de município",
+     "horas_pav": 4,
+     "horas_pep": 6,
+     "pav": 2127.88,
+     "pep": 3191.83,
+     "total": 5319.71
+    },
+    {
+     "id": "P3",
+     "texto": "P3 - Alta complexidade - painel de LED, relógio digital, front light, back light",
+     "horas_pav": 6,
+     "horas_pep": 8,
+     "pav": 3191.83,
+     "pep": 4255.77,
+     "total": 7447.6
+    },
+    {
+     "id": "P4",
+     "texto": "P4 - Complexidade especial - mega painel, publicidade sobre OAE ou passarela",
+     "horas_pav": 6,
+     "horas_pep": 10,
+     "pav": 3191.83,
+     "pep": 5319.71,
+     "total": 8511.54
+    }
+   ]
+  },
+  {
+   "id": "reg_totem",
+   "nome": "Regularização de totem ou publicidade",
+   "orientacao": "Selecione o tipo de totem ou painel.",
+   "obs": "A regularização vale só para estruturas cuja permanência seja tecnicamente viável.",
+   "enquadramentos": [
+    {
+     "id": "P1",
+     "texto": "P1 - Baixa complexidade",
+     "horas_pav": 0,
+     "horas_pep": 3,
+     "pav": 0.0,
+     "pep": 1595.91,
+     "total": 1595.91
+    },
+    {
+     "id": "P2",
+     "texto": "P2 - Média complexidade",
+     "horas_pav": 0,
+     "horas_pep": 5,
+     "pav": 0.0,
+     "pep": 2659.85,
+     "total": 2659.85
+    },
+    {
+     "id": "P3",
+     "texto": "P3 - Alta complexidade",
+     "horas_pav": 0,
+     "horas_pep": 7,
+     "pav": 0.0,
+     "pep": 3723.8,
+     "total": 3723.8
+    },
+    {
+     "id": "P4",
+     "texto": "P4 - Complexidade especial",
+     "horas_pav": 0,
+     "horas_pep": 8,
+     "pav": 0.0,
+     "pep": 4255.77,
+     "total": 4255.77
+    }
+   ]
+  }
+ ]
+}
