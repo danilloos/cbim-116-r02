@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa de fotos · Biblioteca de Mídias · 116 Sertões</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font-texto);color:var(--tinta);background:var(--marfim);font-size:15px;line-height:1.45}
+::selection{background:var(--floracao);color:var(--tinta)}
+:focus-visible{outline:2px solid var(--foco);outline-offset:2px}
+.app{display:grid;grid-template-columns:360px 1fr;grid-template-rows:auto 1fr;height:100vh}
+header{grid-column:1/-1;display:flex;align-items:center;gap:var(--esp-16);padding:10px var(--esp-24);background:var(--azul-profundo);color:var(--on-profundo)}
+header img{height:28px}
+header h1{font-family:var(--font-display);font-size:17px;font-weight:700;margin:0;letter-spacing:-.01em}
+header .meta{margin-left:auto;font-size:13px;color:var(--azul-nevoa)}
+header .meta b{color:var(--on-profundo);font-variant-numeric:tabular-nums}
+#painel{background:var(--branco);border-right:1px solid var(--filete);display:flex;flex-direction:column;min-height:0}
+.filtros{padding:var(--esp-16) var(--esp-24);border-bottom:1px solid var(--filete);display:grid;gap:var(--esp-12);overflow:auto;max-height:58vh}
+.campo{display:grid;gap:4px}
+.campo>span,.grupo>legend{font-size:12px;font-weight:700;color:var(--texto);text-transform:none;letter-spacing:.01em}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:var(--esp-8)}
+input,select{font:inherit;font-size:14px;color:var(--tinta);background:var(--branco);border:1px solid var(--borda-controle);border-radius:var(--raio-controle);padding:7px 10px;width:100%;min-width:0}
+input:hover,select:hover{border-color:var(--azul-via)}
+input[type=checkbox]{width:16px;height:16px;padding:0;accent-color:var(--azul-profundo)}
+.grupo{border:0;margin:0;padding:0;display:grid;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--filete);background:var(--marfim);color:var(--tinta);border-radius:var(--raio-pill);padding:4px 11px;cursor:pointer;transition:background var(--mov-instantaneo),border-color var(--mov-instantaneo)}
+.chip:hover{border-color:var(--azul-via)}
+.chip[aria-pressed=true]{background:var(--azul-profundo);border-color:var(--azul-profundo);color:var(--on-profundo)}
+.chip:disabled{opacity:.4;cursor:default}
+.linha{display:flex;align-items:center;gap:var(--esp-16);flex-wrap:wrap;font-size:14px}
+.linha label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.acoes{display:flex;justify-content:space-between;align-items:center}
+.contagem{font-family:var(--font-display);font-weight:700;font-size:15px}
+.contagem small{font-family:var(--font-texto);font-weight:400;color:var(--texto);font-size:13px}
+.link-btn{font:inherit;font-size:13px;color:var(--azul-via);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#lista{overflow:auto;flex:1;min-height:0;padding:var(--esp-8) 0}
+#lista h2{font-family:var(--font-display);font-size:13px;margin:var(--esp-12) var(--esp-24) 4px;color:var(--azul-profundo);line-height:1.3}
+#lista h2 small{display:block;font-family:var(--font-texto);font-weight:400;color:var(--texto);font-size:12px}
+.item{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:start;width:100%;text-align:left;font:inherit;font-size:13px;color:var(--tinta);background:none;border:0;padding:5px var(--esp-24);cursor:pointer}
+.item:hover{background:var(--azul-nevoa)}
+.item svg{width:16px;height:16px;margin-top:2px;color:var(--azul-via)}
+.item .km{font-variant-numeric:tabular-nums;color:var(--texto);white-space:nowrap}
+.item.sem-pos{cursor:default;color:var(--texto)}
+.item.sem-pos:hover{background:none}
+.item.sem-pos a{color:var(--azul-via)}
+.vazio{padding:var(--esp-24);color:var(--texto)}
+#mapa{min-height:0}
+.leaflet-container{font-family:var(--font-texto);background:var(--fundo)}
+.leaflet-popup-content-wrapper{border-radius:var(--raio-card);box-shadow:0 8px 24px rgba(7,61,81,.18)}
+.leaflet-popup-content{margin:14px 16px;min-width:240px;color:var(--tinta)}
+.pop h3{font-family:var(--font-display);font-size:15px;margin:0 0 2px;line-height:1.25}
+.pop .arq{font-size:12px;color:var(--texto);word-break:break-all;margin:0 0 8px}
+.pop dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0 0 10px;font-size:13px}
+.pop dt{color:var(--texto)}
+.pop dd{margin:0;font-variant-numeric:tabular-nums}
+.pop .aviso{font-size:12px;color:var(--ouro-seco);margin:0 0 8px}
+.pop .botoes{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;text-decoration:none;border-radius:var(--raio-controle);padding:7px 12px}
+.btn.prim{background:var(--azul-profundo);color:var(--on-profundo)}
+.btn.prim:hover{background:var(--azul-via)}
+.btn.sec{border:1px solid var(--azul-profundo);color:var(--azul-profundo)}
+.btn.sec:hover{background:var(--azul-nevoa)}
+.pop .login{font-size:11px;color:var(--texto);margin:8px 0 0}
+.pino{width:26px;height:26px;border-radius:50%;background:var(--azul-profundo);border:2px solid var(--branco);box-shadow:0 2px 6px rgba(7,61,81,.35);display:grid;place-items:center;color:var(--branco)}
+.pino svg{width:14px;height:14px}
+.pino.video{background:var(--terra-viva)}
+.pino.aprox{background:var(--branco);color:var(--azul-profundo);border:2px dashed var(--azul-profundo)}
+.pino.aprox.video{color:var(--terra-viva);border-color:var(--terra-viva)}
+.grupo-pinos{width:40px;height:40px;border-radius:50%;background:var(--caraibeira);color:var(--on-caraibeira);border:3px solid var(--branco);box-shadow:0 2px 8px rgba(7,61,81,.3);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.legenda{background:var(--branco);border-radius:var(--raio-controle);padding:8px 10px;font-size:12px;box-shadow:0 2px 8px rgba(7,61,81,.15);display:grid;gap:4px}
+.legenda span{display:flex;align-items:center;gap:6px}
+.legenda i{width:12px;height:12px;border-radius:50%;display:inline-block;border:2px solid var(--branco);box-shadow:0 0 0 1px var(--filete)}
+.th-rotulo{background:var(--branco);border:1px solid var(--filete);color:var(--tinta);font-weight:700;font-size:12px;border-radius:var(--raio-controle);box-shadow:none}
+#abrir-filtros{display:none}
+*::-webkit-scrollbar{width:10px}*::-webkit-scrollbar-thumb{background:var(--dado-contexto);border-radius:10px;border:2px solid var(--branco)}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  #painel{position:fixed;inset:auto 0 0 0;height:72vh;z-index:1100;border-radius:var(--raio-card) var(--raio-card) 0 0;box-shadow:0 -8px 24px rgba(7,61,81,.2);transform:translateY(100%);transition:transform var(--mov-medio) var(--curva-assentar)}
+  #painel.aberto{transform:none}
+  #abrir-filtros{display:inline-flex;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:1200;border:0;cursor:pointer;font:inherit;box-shadow:0 4px 12px rgba(7,61,81,.3)}
+  header .meta{display:none}
+  .legenda{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <img src="../116-sertoes_horizontal_negativa.svg" alt="116 Sertões">
+    <h1>Mapa de fotos · Biblioteca de Mídias</h1>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <aside id="painel" aria-label="Filtros e resultados">
+    <form class="filtros" id="filtros" onsubmit="return false">
+      <label class="campo"><span>Buscar evento, autor ou arquivo</span>
+        <input type="search" id="f-texto" placeholder="Ex.: BSO-04, Free Flow, Josué"></label>
+      <div class="par">
+        <label class="campo"><span>Data inicial</span><input type="date" id="f-de"></label>
+        <label class="campo"><span>Data final</span><input type="date" id="f-ate"></label>
+      </div>
+      <fieldset class="grupo"><legend>Zona</legend><div class="chips" id="f-zonas"></div></fieldset>
+      <div class="par">
+        <label class="campo"><span>TH</span><select id="f-th"><option value="">Todos</option></select></label>
+        <label class="campo"><span>Município</span><select id="f-mu"><option value="">Todos</option></select></label>
+      </div>
+      <div class="par">
+        <label class="campo"><span>km PER inicial</span><input type="number" id="f-kmde" min="0" max="600" step="1" inputmode="decimal" placeholder="0"></label>
+        <label class="campo"><span>km PER final</span><input type="number" id="f-kmate" min="0" max="600" step="1" inputmode="decimal" placeholder="430"></label>
+      </div>
+      <div class="linha">
+        <label><input type="checkbox" id="f-foto" checked> Fotos</label>
+        <label><input type="checkbox" id="f-video" checked> Vídeos</label>
+        <label><input type="checkbox" id="f-aprox" checked> Posição pelo km</label>
+      </div>
+      <div class="acoes">
+        <div class="contagem" id="contagem"></div>
+        <button type="button" class="link-btn" id="limpar">Limpar filtros</button>
+      </div>
+    </form>
+    <div id="lista" aria-live="polite"></div>
+  </aside>
+
+  <div id="mapa" role="region" aria-label="Mapa"></div>
+</div>
+<button id="abrir-filtros" class="btn prim" type="button" aria-controls="painel" aria-expanded="false">Filtros e lista</button>
+
+<script>
+(() => {
+  'use strict';
+  const ICON_FOTO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+  const ICON_VIDEO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg>';
+  const ICON_ABRIR = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>';
+  const CATEGORIA = { '01': 'Drone', '02': 'Rodovia', '03': 'Aerolevantamento' };
+  const ZONAS = ['Z01','Z02','Z03','Z04','Z05','Z06','Z07','Z08','Z09'];
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  const dataBR = iso => iso ? iso.slice(8,10) + '/' + iso.slice(5,7) + '/' + iso.slice(0,4) : '';
+  const horaBR = iso => iso && iso.length > 10 && iso.slice(11) !== '00:00' ? iso.slice(11,16) : '';
+
+  let META = null, MIDIAS = [];
+  const zonasAtivas = new Set();
+
+  // ---------------------------------------------------------------- mapa
+  const mapa = L.map('mapa', { zoomControl: true, preferCanvas: false }).setView([-10.6, -39.0], 7);
+  const ruas = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(mapa);
+  const satelite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagens &copy; Esri' });
+  const camadaTH = L.layerGroup().addTo(mapa);
+  const grupo = L.markerClusterGroup({
+    showCoverageOnHover: false, maxClusterRadius: 45, spiderfyOnMaxZoom: true,
+    iconCreateFunction: c => L.divIcon({ html: '<div class="grupo-pinos">' + c.getChildCount() + '</div>', className: '', iconSize: [40, 40] })
+  }).addTo(mapa);
+  L.control.layers({ 'Mapa': ruas, 'Satélite': satelite }, { 'Trechos homogêneos (TH)': camadaTH }, { position: 'topright' }).addTo(mapa);
+  const legenda = L.control({ position: 'bottomright' });
+  legenda.onAdd = () => {
+    const d = L.DomUtil.create('div', 'legenda');
+    d.innerHTML = '<span><i style="background:var(--azul-profundo)"></i>Foto (GPS)</span>' +
+      '<span><i style="background:var(--terra-viva)"></i>Vídeo</span>' +
+      '<span><i style="background:var(--branco);border:2px dashed var(--azul-profundo)"></i>Posição pelo km do nome</span>' +
+      '<span><i style="background:var(--caraibeira)"></i>Grupo de mídias</span>';
+    return d;
+  };
+  legenda.addTo(mapa);
+
+  function linkArquivo(m) {
+    const caminho = META.lib + '/' + m.p + '/' + m.a;
+    const pasta = META.lib + '/' + m.p;
+    return META.site + '/09%20Mdias/Forms/AllItems.aspx?id=' + encodeURIComponent(caminho) + '&parent=' + encodeURIComponent(pasta);
+  }
+  function linkPasta(m) {
+    return META.site + '/09%20Mdias/Forms/AllItems.aspx?id=' + encodeURIComponent(META.lib + '/' + m.p);
+  }
+
+  function popup(m) {
+    const hora = horaBR(m.d);
+    const linhas = [
+      ['Data', dataBR(m.d) + (hora ? ' · ' + hora : '')],
+      ['km PER', m.km ? m.km + (m.z ? ' · ' + m.z : '') : (m.z || '')],
+      ['TH', m.th], ['Município', m.mu], ['Autor', m.au],
+      ['Tipo', (m.t === 'v' ? 'Vídeo' : 'Foto') + ' · ' + (CATEGORIA[m.c] || '')]
+    ].filter(l => l[1]);
+    return '<div class="pop"><h3>' + esc(m.ev || 'Mídia de campo') + '</h3><p class="arq">' + esc(m.a) + '</p>' +
+      (m.g === 'km' ? '<p class="aviso">Posição aproximada: marco do km do nome do arquivo (sem GPS).</p>' : '') +
+      '<dl>' + linhas.map(l => '<dt>' + esc(l[0]) + '</dt><dd>' + esc(l[1]) + '</dd>').join('') + '</dl>' +
+      '<div class="botoes"><a class="btn prim" target="_blank" rel="noopener" href="' + esc(linkArquivo(m)) + '">' + ICON_ABRIR + (m.t === 'v' ? 'Abrir vídeo' : 'Abrir foto') + '</a>' +
+      '<a class="btn sec" target="_blank" rel="noopener" href="' + esc(linkPasta(m)) + '">Pasta do evento</a></div>' +
+      '<p class="login">Abre no SharePoint 09 Mídias, com a conta 116 Sertões.</p></div>';
+  }
+
+  function marcador(m) {
+    const cls = 'pino' + (m.t === 'v' ? ' video' : '') + (m.g === 'km' ? ' aprox' : '');
+    const icon = L.divIcon({ html: '<div class="' + cls + '">' + (m.t === 'v' ? ICON_VIDEO : ICON_FOTO) + '</div>', className: '', iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -12] });
+    const mk = L.marker([m.la, m.lo], { icon, title: m.a, keyboard: true });
+    mk.bindPopup(() => popup(m), { maxWidth: 320 });
+    m._mk = mk;
+    return mk;
+  }
+
+  // ---------------------------------------------------------------- filtros
+  function lerFiltros() {
+    const n = v => v === '' ? null : Number(v);
+    return {
+      texto: $('f-texto').value.trim().toLowerCase(),
+      de: $('f-de').value, ate: $('f-ate').value,
+      th: $('f-th').value, mu: $('f-mu').value,
+      kmde: n($('f-kmde').value), kmate: n($('f-kmate').value),
+      foto: $('f-foto').checked, video: $('f-video').checked, aprox: $('f-aprox').checked
+    };
+  }
+
+  function passa(m, f) {
+    if (m.t === 'f' && !f.foto) return false;
+    if (m.t === 'v' && !f.video) return false;
+    if (m.g === 'km' && !f.aprox) return false;
+    const dia = m.d.slice(0, 10);
+    if (f.de && dia < f.de) return false;
+    if (f.ate && dia > f.ate) return false;
+    if (zonasAtivas.size && !zonasAtivas.has(m.z)) return false;
+    if (f.th && m.th !== f.th) return false;
+    if (f.mu && m.mu !== f.mu) return false;
+    if (f.kmde !== null && !(m.kmv >= f.kmde)) return false;
+    if (f.kmate !== null && !(m.kmv <= f.kmate)) return false;
+    if (f.texto && !(m.ev + ' ' + m.au + ' ' + m.a + ' ' + (m.ob || '')).toLowerCase().includes(f.texto)) return false;
+    return true;
+  }
+
+  function filtroDeLocal(f) {
+    return zonasAtivas.size || f.th || f.mu || f.kmde !== null || f.kmate !== null || !f.aprox;
+  }
+
+  function aplicar(ajustarVista) {
+    const f = lerFiltros();
+    const lista = MIDIAS.filter(m => passa(m, f));
+    const comPos = lista.filter(m => m.la != null);
+    // sem posição só entram se nenhum filtro de local estiver ativo
+    const semPos = filtroDeLocal(f) ? [] : lista.filter(m => m.la == null);
+    grupo.clearLayers();
+    grupo.addLayers(comPos.map(m => m._mk || marcador(m)));
+    $('contagem').innerHTML = comPos.length + ' no mapa' + (semPos.length ? ' <small>+ ' + semPos.length + ' sem posição</small>' : '');
+    desenharLista(comPos, semPos);
+    gravarURL(f);
+    if (ajustarVista && comPos.length) mapa.fitBounds(L.latLngBounds(comPos.map(m => [m.la, m.lo])).pad(0.15), { maxZoom: 15 });
+  }
+
+  function desenharLista(comPos, semPos) {
+    const todos = comPos.concat(semPos).sort((a, b) => b.d.localeCompare(a.d) || a.a.localeCompare(b.a));
+    if (!todos.length) { $('lista').innerHTML = '<p class="vazio">Nenhuma mídia com esses filtros. Use “Limpar filtros” ou amplie o período.</p>'; return; }
+    const porPasta = new Map();
+    todos.forEach(m => { if (!porPasta.has(m.p)) porPasta.set(m.p, []); porPasta.get(m.p).push(m); });
+    let html = '';
+    porPasta.forEach(itens => {
+      const m0 = itens[0];
+      html += '<h2>' + esc(m0.ev || m0.p) + '<small>' + dataBR(m0.d) + (m0.id ? ' · ID ' + esc(m0.id) : '') + (m0.au ? ' · ' + esc(m0.au) : '') + ' · ' + itens.length + '</small></h2>';
+      itens.forEach(m => {
+        const icone = m.t === 'v' ? ICON_VIDEO : ICON_FOTO;
+        const nome = esc(m.a.replace(/^\d\d-\d\d-\d\d-/, ''));
+        if (m.la == null) {
+          html += '<div class="item sem-pos">' + icone + '<span>' + nome + '</span><a target="_blank" rel="noopener" href="' + esc(linkArquivo(m)) + '">abrir</a></div>';
+        } else {
+          html += '<button type="button" class="item" data-i="' + MIDIAS.indexOf(m) + '">' + icone + '<span>' + nome + '</span><span class="km">' + esc(m.km ? 'km ' + m.km : (m.z || '')) + '</span></button>';
+        }
+      });
+    });
+    $('lista').innerHTML = html;
+  }
+
+  $('lista').addEventListener('click', e => {
+    const b = e.target.closest('button.item');
+    if (!b) return;
+    const m = MIDIAS[Number(b.dataset.i)];
+    grupo.zoomToShowLayer(m._mk, () => m._mk.openPopup());
+    if (window.matchMedia('(max-width:820px)').matches) alternarPainel(false);
+  });
+
+  // ---------------------------------------------------------------- URL (link direto com filtro, ex.: ?zona=Z03&mu=Canudos/BA)
+  const PARAMS = { texto: 'q', de: 'de', ate: 'ate', th: 'th', mu: 'mu', kmde: 'kmde', kmate: 'kmate' };
+  function gravarURL(f) {
+    const u = new URLSearchParams();
+    Object.entries(PARAMS).forEach(([k, p]) => { if (f[k] !== null && f[k] !== '') u.set(p, f[k]); });
+    if (zonasAtivas.size) u.set('zona', [...zonasAtivas].join(','));
+    const q = u.toString();
+    history.replaceState(null, '', q ? '?' + q : location.pathname);
+  }
+  function lerURL() {
+    const u = new URLSearchParams(location.search);
+    const ids = { q: 'f-texto', de: 'f-de', ate: 'f-ate', th: 'f-th', mu: 'f-mu', kmde: 'f-kmde', kmate: 'f-kmate' };
+    Object.entries(ids).forEach(([p, id]) => { if (u.has(p)) $(id).value = u.get(p); });
+    (u.get('zona') || '').split(',').filter(z => ZONAS.includes(z)).forEach(z => zonasAtivas.add(z));
+  }
+
+  // ---------------------------------------------------------------- montagem
+  function opcoes(sel, valores) {
+    valores.forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); });
+  }
+
+  function montarControles() {
+    const presentes = new Set(MIDIAS.map(m => m.z).filter(Boolean));
+    $('f-zonas').innerHTML = ZONAS.map(z => '<button type="button" class="chip" data-z="' + z + '" aria-pressed="false"' + (presentes.has(z) ? '' : ' disabled title="Sem mídias nesta zona"') + '>' + z + '</button>').join('');
+    opcoes($('f-th'), [...new Set(MIDIAS.map(m => m.th).filter(Boolean))].sort());
+    opcoes($('f-mu'), [...new Set(MIDIAS.map(m => m.mu).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR')));
+    const datas = MIDIAS.map(m => m.d.slice(0, 10)).sort();
+    ['f-de', 'f-ate'].forEach(id => { $(id).min = datas[0]; $(id).max = datas[datas.length - 1]; });
+    lerURL();
+    document.querySelectorAll('#f-zonas .chip').forEach(c => c.setAttribute('aria-pressed', zonasAtivas.has(c.dataset.z)));
+  }
+
+  $('f-zonas').addEventListener('click', e => {
+    const c = e.target.closest('.chip');
+    if (!c || c.disabled) return;
+    const z = c.dataset.z;
+    zonasAtivas.has(z) ? zonasAtivas.delete(z) : zonasAtivas.add(z);
+    c.setAttribute('aria-pressed', zonasAtivas.has(z));
+    aplicar(true);
+  });
+  let espera;
+  $('filtros').addEventListener('input', e => {
+    clearTimeout(espera);
+    const ajustar = e.target.id !== 'f-texto';
+    espera = setTimeout(() => aplicar(ajustar), e.target.type === 'search' || e.target.type === 'number' ? 250 : 0);
+  });
+  $('limpar').addEventListener('click', () => {
+    $('filtros').reset(); zonasAtivas.clear();
+    document.querySelectorAll('#f-zonas .chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+    aplicar(true);
+  });
+  function alternarPainel(abrir) {
+    $('painel').classList.toggle('aberto', abrir);
+    $('abrir-filtros').setAttribute('aria-expanded', abrir);
+    $('abrir-filtros').textContent = abrir ? 'Ver mapa' : 'Filtros e lista';
+  }
+  $('abrir-filtros').addEventListener('click', () => alternarPainel(!$('painel').classList.contains('aberto')));
+
+  function desenharTH(trechos) {
+    trechos.forEach(t => {
+      t.l.forEach(linha => {
+        L.polyline(linha.map(([lo, la]) => [la, lo]), { color: '#087ca3', weight: 4, opacity: .55, interactive: true })
+          .bindTooltip(t.th + ' · ' + t.z, { sticky: true, className: 'th-rotulo' })
+          .on('click', () => { $('f-th').value = t.th; aplicar(true); })
+          .addTo(camadaTH);
+      });
+    });
+  }
+
+  Promise.all([fetch('fotos.json', { cache: 'no-cache' }).then(r => r.json()), fetch('trechos.json').then(r => r.json())])
+    .then(([dados, trechos]) => {
+      META = dados.meta;
+      MIDIAS = dados.midias.map(m => Object.assign({ ev: '', au: '', z: '', th: '', mu: '', km: '', kmv: null }, m));
+      $('meta').innerHTML = '<b>' + META.total + '</b> mídias · <b>' + META.com_gps + '</b> com posição · atualizado em ' + dataBR(META.gerado.slice(0, 10));
+      desenharTH(trechos);
+      montarControles();
+      aplicar(true);
+    })
+    .catch(() => { $('lista').innerHTML = '<p class="vazio">Não foi possível carregar os dados do mapa. Recarregue a página; se o erro continuar, avise a Engenharia.</p>'; });
+})();
+</script>
+</body>
+</html>
