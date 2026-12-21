@@ -16,7 +16,7 @@ html,body{margin:0;height:100%}
 body{font-family:var(--font-texto);color:var(--tinta);background:var(--marfim);font-size:15px;line-height:1.45}
 ::selection{background:var(--floracao);color:var(--tinta)}
 :focus-visible{outline:2px solid var(--foco);outline-offset:2px}
-.app{display:grid;grid-template-columns:360px 1fr;grid-template-rows:auto 1fr;height:100vh}
+.app{display:grid;grid-template-columns:360px 1fr auto;grid-template-rows:auto 1fr;height:100vh}
 header{grid-column:1/-1;display:flex;align-items:center;gap:var(--esp-16);padding:10px var(--esp-24);background:var(--azul-profundo);color:var(--on-profundo)}
 header img{height:28px}
 header h1{font-family:var(--font-display);font-size:17px;font-weight:700;margin:0;letter-spacing:-.01em}
@@ -49,11 +49,27 @@ input[type=checkbox]{width:16px;height:16px;padding:0;accent-color:var(--azul-pr
 .item:hover{background:var(--azul-nevoa)}
 .item svg{width:16px;height:16px;margin-top:2px;color:var(--azul-via)}
 .item .km{font-variant-numeric:tabular-nums;color:var(--texto);white-space:nowrap}
-.item.sem-pos{cursor:default;color:var(--texto)}
-.item.sem-pos:hover{background:none}
-.item.sem-pos a{color:var(--azul-via)}
+.item.sem-pos{color:var(--texto)}
+.item.ativo{background:var(--azul-nevoa);box-shadow:inset 3px 0 0 var(--azul-profundo)}
+#previa{grid-row:2;grid-column:3;width:400px;background:var(--branco);border-left:1px solid var(--filete);display:flex;flex-direction:column;min-height:0;overflow:auto;position:relative;z-index:1050}
+#previa[hidden]{display:none}
+#previa>*{flex-shrink:0}
+.pv-topo{display:flex;align-items:center;gap:6px;padding:8px 12px 8px var(--esp-16);border-bottom:1px solid var(--filete);position:sticky;top:0;background:var(--branco);z-index:1}
+.pv-pos{font-size:13px;font-weight:700;color:var(--texto);font-variant-numeric:tabular-nums;margin-right:auto}
+.pv-btn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--filete);background:var(--branco);color:var(--tinta);border-radius:var(--raio-controle);cursor:pointer;padding:0;transition:background var(--mov-instantaneo),border-color var(--mov-instantaneo)}
+.pv-btn:hover:not(:disabled){border-color:var(--azul-via);background:var(--azul-nevoa)}
+.pv-btn:disabled{opacity:.35;cursor:default}
+.pv-btn svg{width:16px;height:16px}
+.pv-quadro{background:var(--profundo-escuro);min-height:240px;display:grid;place-items:center}
+.pv-quadro a{display:block;width:100%;cursor:zoom-in}
+.pv-quadro img{display:block;width:100%;max-height:62vh;object-fit:contain}
+.pv-msg{color:var(--on-profundo);font-size:13px;text-align:center;padding:var(--esp-24);margin:0;display:grid;gap:8px;justify-items:center;max-width:300px}
+.pv-msg a{color:var(--on-profundo);text-underline-offset:3px}
+.pv-msg svg{width:28px;height:28px}
+.pv-info{padding:var(--esp-16) var(--esp-16) var(--esp-24)}
 .vazio{padding:var(--esp-24);color:var(--texto)}
-#mapa{min-height:0}
+#mapa{min-height:0;grid-row:2;grid-column:2}
+#painel{grid-row:2;grid-column:1}
 .leaflet-container{font-family:var(--font-texto);background:var(--fundo)}
 .leaflet-popup-content-wrapper{border-radius:var(--raio-card);box-shadow:0 8px 24px rgba(7,61,81,.18)}
 .leaflet-popup-content{margin:14px 16px;min-width:240px;color:var(--tinta)}
@@ -82,8 +98,15 @@ input[type=checkbox]{width:16px;height:16px;padding:0;accent-color:var(--azul-pr
 .th-rotulo{background:var(--branco);border:1px solid var(--filete);color:var(--tinta);font-weight:700;font-size:12px;border-radius:var(--raio-controle);box-shadow:none}
 #abrir-filtros{display:none}
 *::-webkit-scrollbar{width:10px}*::-webkit-scrollbar-thumb{background:var(--dado-contexto);border-radius:10px;border:2px solid var(--branco)}
+@media (max-width:1200px) and (min-width:821px){
+  /* tela média (ex.: mapa embutido na home): prévia por cima do mapa, sem roubar largura */
+  .app{grid-template-columns:360px 1fr}
+  #previa{grid-column:2;justify-self:end;width:360px;box-shadow:-8px 0 24px rgba(7,61,81,.18)}
+}
 @media (max-width:820px){
   .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  #mapa{grid-column:1}
+  #previa{position:fixed;inset:auto 0 0 0;width:auto;height:88vh;z-index:1300;border:0;border-radius:var(--raio-card) var(--raio-card) 0 0;box-shadow:0 -8px 24px rgba(7,61,81,.25)}
   #painel{position:fixed;inset:auto 0 0 0;height:72vh;z-index:1100;border-radius:var(--raio-card) var(--raio-card) 0 0;box-shadow:0 -8px 24px rgba(7,61,81,.2);transform:translateY(100%);transition:transform var(--mov-medio) var(--curva-assentar)}
   #painel.aberto{transform:none}
   #abrir-filtros{display:inline-flex;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:1200;border:0;cursor:pointer;font:inherit;box-shadow:0 4px 12px rgba(7,61,81,.3)}
@@ -132,6 +155,17 @@ input[type=checkbox]{width:16px;height:16px;padding:0;accent-color:var(--azul-pr
   </aside>
 
   <div id="mapa" role="region" aria-label="Mapa"></div>
+
+  <aside id="previa" aria-label="Prévia da mídia" hidden>
+    <div class="pv-topo">
+      <span class="pv-pos" id="pv-pos"></span>
+      <button type="button" class="pv-btn" id="pv-ant" aria-label="Mídia anterior do evento" title="Anterior (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button type="button" class="pv-btn" id="pv-prox" aria-label="Próxima mídia do evento" title="Próxima (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button type="button" class="pv-btn" id="pv-fechar" aria-label="Fechar prévia" title="Fechar (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="pv-quadro" id="pv-quadro"></div>
+    <div class="pv-info" id="pv-info"></div>
+  </aside>
 </div>
 <button id="abrir-filtros" class="btn prim" type="button" aria-controls="painel" aria-expanded="false">Filtros e lista</button>
 
@@ -202,7 +236,7 @@ input[type=checkbox]{width:16px;height:16px;padding:0;accent-color:var(--azul-pr
     const cls = 'pino' + (m.t === 'v' ? ' video' : '') + (m.g === 'km' ? ' aprox' : '');
     const icon = L.divIcon({ html: '<div class="' + cls + '">' + (m.t === 'v' ? ICON_VIDEO : ICON_FOTO) + '</div>', className: '', iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -12] });
     const mk = L.marker([m.la, m.lo], { icon, title: m.a, keyboard: true });
-    mk.bindPopup(() => popup(m), { maxWidth: 320 });
+    mk.on('click', () => abrirPrevia(m, false));
     m._mk = mk;
     return mk;
   }
@@ -265,11 +299,9 @@ input[type=checkbox]{width:16px;height:16px;padding:0;accent-color:var(--azul-pr
       itens.forEach(m => {
         const icone = m.t === 'v' ? ICON_VIDEO : ICON_FOTO;
         const nome = esc(m.a.replace(/^\d\d-\d\d-\d\d-/, ''));
-        if (m.la == null) {
-          html += '<div class="item sem-pos">' + icone + '<span>' + nome + '</span><a target="_blank" rel="noopener" href="' + esc(linkArquivo(m)) + '">abrir</a></div>';
-        } else {
-          html += '<button type="button" class="item" data-i="' + MIDIAS.indexOf(m) + '">' + icone + '<span>' + nome + '</span><span class="km">' + esc(m.km ? 'km ' + m.km : (m.z || '')) + '</span></button>';
-        }
+        const cls = 'item' + (m.la == null ? ' sem-pos' : '') + (m === atual ? ' ativo' : '');
+        const dir = m.la == null ? 'sem posição' : (m.km ? 'km ' + m.km : (m.z || ''));
+        html += '<button type="button" class="' + cls + '" data-i="' + MIDIAS.indexOf(m) + '">' + icone + '<span>' + nome + '</span><span class="km">' + esc(dir) + '</span></button>';
       });
     });
     $('lista').innerHTML = html;
@@ -279,8 +311,102 @@ input[type=checkbox]{width:16px;height:16px;padding:0;accent-color:var(--azul-pr
     const b = e.target.closest('button.item');
     if (!b) return;
     const m = MIDIAS[Number(b.dataset.i)];
-    grupo.zoomToShowLayer(m._mk, () => m._mk.openPopup());
     if (window.matchMedia('(max-width:820px)').matches) alternarPainel(false);
+    if (m._mk && grupo.hasLayer(m._mk)) grupo.zoomToShowLayer(m._mk, () => abrirPrevia(m, false));
+    else abrirPrevia(m, false);
+  });
+
+  // ---------------------------------------------------------------- prévia
+  // A imagem vem direto do SharePoint: só carrega com o login 116 ativo no navegador.
+  // O site público não guarda nem serve nenhuma foto.
+  let atual = null;
+  const corFoco = getComputedStyle(document.documentElement).getPropertyValue('--foco').trim() || '#087ca3';
+  const destaque = L.circleMarker([0, 0], { radius: 20, color: corFoco, weight: 3, fill: false, interactive: false });
+  const caminhoArq = m => META.lib + '/' + m.p + '/' + m.a;
+  const urlPrevia = m => META.site + '/_layouts/15/getpreview.ashx?path=' + encodeURIComponent(caminhoArq(m)) + '&resolution=3';
+  const urlOriginal = m => new URL(META.site).origin + encodeURI(caminhoArq(m));
+  const doEvento = m => MIDIAS.filter(x => x.p === m.p).sort((a, b) => a.a.localeCompare(b.a));
+
+  function mostrarImagem(m) {
+    const q = $('pv-quadro');
+    if (m.t === 'v') { // o SharePoint não gera miniatura de vídeo por getpreview (testado em 20/12/2026)
+      q.innerHTML = '<p class="pv-msg">' + ICON_VIDEO + '<span>Vídeo sem prévia no mapa. Use “Abrir vídeo” para assistir no SharePoint.</span></p>';
+      return;
+    }
+    q.innerHTML = '<p class="pv-msg">Carregando prévia…</p>';
+    const img = new Image();
+    img.alt = 'Prévia de ' + m.a;
+    img.onload = () => {
+      if (atual !== m) return;
+      const a = document.createElement('a');
+      a.href = urlOriginal(m);
+      a.target = '_blank'; a.rel = 'noopener';
+      a.title = 'Abrir foto em tamanho cheio';
+      a.appendChild(img);
+      q.replaceChildren(a);
+    };
+    img.onerror = () => {
+      if (atual !== m) return;
+      q.innerHTML = '<p class="pv-msg">' + ICON_FOTO +
+        '<span>Prévia indisponível. Entre no <a target="_blank" rel="noopener" href="' + esc(META.site) + '">SharePoint</a> com a conta 116 Sertões e clique de novo na foto.</span></p>';
+    };
+    img.src = urlPrevia(m);
+  }
+
+  function abrirPrevia(m, centrar) {
+    atual = m;
+    const lista = doEvento(m), i = lista.indexOf(m);
+    $('pv-pos').textContent = (m.t === 'v' ? 'Vídeo ' : 'Foto ') + (i + 1) + ' de ' + lista.length + ' no evento';
+    $('pv-ant').disabled = i <= 0;
+    $('pv-prox').disabled = i >= lista.length - 1;
+    mostrarImagem(m);
+    $('pv-info').innerHTML = popup(m);
+    const estavaFechada = $('previa').hidden;
+    $('previa').hidden = false;
+    if (estavaFechada) mapa.invalidateSize();
+    if (m.la != null) {
+      destaque.setLatLng([m.la, m.lo]).addTo(mapa);
+      mostrarNaAreaLivre(m, centrar);
+    } else destaque.remove();
+    document.querySelectorAll('#lista .item.ativo').forEach(b => b.classList.remove('ativo'));
+    const item = document.querySelector('#lista .item[data-i="' + MIDIAS.indexOf(m) + '"]');
+    if (item) { item.classList.add('ativo'); item.scrollIntoView({ block: 'nearest' }); }
+    const prox = lista[i + 1];
+    if (prox && prox.t !== 'v') new Image().src = urlPrevia(prox); // adianta a próxima
+  }
+
+  // Em tela média a prévia cobre a direita do mapa: leva o pino para a parte visível.
+  function mostrarNaAreaLivre(m, centrar) {
+    if (window.matchMedia('(max-width:820px)').matches) return;
+    const r = $('mapa').getBoundingClientRect(), pv = $('previa').getBoundingClientRect();
+    const livre = r.width - Math.max(0, r.right - pv.left);
+    const p = mapa.latLngToContainerPoint([m.la, m.lo]);
+    const MARGEM = 48;
+    if (centrar || p.x > livre - MARGEM || p.x < MARGEM) mapa.panBy([p.x - livre / 2, centrar ? p.y - r.height / 2 : 0]);
+  }
+
+  function fecharPrevia() {
+    atual = null;
+    $('previa').hidden = true;
+    destaque.remove();
+    document.querySelectorAll('#lista .item.ativo').forEach(b => b.classList.remove('ativo'));
+    mapa.invalidateSize();
+  }
+
+  function passarPrevia(passo) {
+    if (!atual) return;
+    const lista = doEvento(atual), j = lista.indexOf(atual) + passo;
+    if (j >= 0 && j < lista.length) abrirPrevia(lista[j], true);
+  }
+
+  $('pv-ant').addEventListener('click', () => passarPrevia(-1));
+  $('pv-prox').addEventListener('click', () => passarPrevia(1));
+  $('pv-fechar').addEventListener('click', fecharPrevia);
+  document.addEventListener('keydown', e => {
+    if ($('previa').hidden || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+    if (e.key === 'Escape') fecharPrevia();
+    else if (e.key === 'ArrowLeft') passarPrevia(-1);
+    else if (e.key === 'ArrowRight') passarPrevia(1);
   });
 
   // ---------------------------------------------------------------- URL (link direto com filtro, ex.: ?zona=Z03&mu=Canudos/BA)
