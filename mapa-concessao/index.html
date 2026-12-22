@@ -31,10 +31,14 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
             font-variant-numeric: tabular-nums; text-align: center; }
 .abrir .n[hidden] { display: none; }
 .resumo { margin: 0; color: var(--azul); font-weight: 700; font-variant-numeric: tabular-nums; }
-.limpar { background: none; border: 0; padding: 6px 0; color: var(--via); font-size: 14px;
-          text-decoration: underline; text-underline-offset: 3px; }
-.limpar:hover { color: var(--azul); }
-.limpar[hidden] { display: none; }
+.acoes { display: flex; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--filete); }
+.acao { flex: 1; min-height: 40px; padding: 0 10px; background: #fff; color: var(--azul); border: 1px solid var(--azul);
+        font-weight: 700; }
+.acao:hover { background: var(--marfim); }
+.acao.cheia { background: var(--azul); color: #fff; }
+.acao.cheia:hover { background: var(--via); border-color: var(--via); }
+.acao:active { transform: translateY(1px); }
+.acao:disabled { opacity: .45; cursor: default; transform: none; }
 
 .painel { position: fixed; inset: 0 auto 0 0; z-index: 4; width: min(var(--painel), 88vw); display: flex;
           flex-direction: column; background: #fff; border-right: 1px solid var(--filete);
@@ -90,7 +94,6 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     Filtros <span class="n" id="ativos" hidden></span>
   </button>
   <p class="resumo" id="resumo" aria-live="polite"></p>
-  <button class="limpar" id="limpar" type="button" hidden>Limpar filtros</button>
 </div>
 <div class="veu" id="veu"></div>
 <aside class="painel" id="painel" aria-label="Filtros do mapa">
@@ -105,7 +108,11 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     <h3>Obras lineares, em km</h3><div><button class="opcao" type="button" aria-pressed="false" data-grupo="tipo" data-valor="DPL"><span>Duplicação</span><b>13</b></button><button class="opcao" type="button" aria-pressed="false" data-grupo="tipo" data-valor="FAD"><span>Faixa adicional</span><b>6</b></button><button class="opcao" type="button" aria-pressed="false" data-grupo="tipo" data-valor="MAR"><span>Vias marginais</span><b>31</b></button><button class="opcao" type="button" aria-pressed="false" data-grupo="tipo" data-valor="MOP"><span>Acostamento</span><b>30</b></button><button class="opcao" type="button" aria-pressed="false" data-grupo="tipo" data-valor="CTO"><span>Contorno</span><b>1</b></button><button class="opcao" type="button" aria-pressed="false" data-grupo="tipo" data-valor="CTR"><span>Correção de traçado</span><b>1</b></button></div>
     <h3>Obras pontuais, em unidades</h3><div><button class="opcao" type="button" aria-pressed="false" data-grupo="tipo" data-valor="DDE"><span>Dispositivo em desnível</span><b>11</b></button><button class="opcao" type="button" aria-pressed="false" data-grupo="tipo" data-valor="DNI"><span>Dispositivo em nível</span><b>16</b></button><button class="opcao" type="button" aria-pressed="false" data-grupo="tipo" data-valor="RET"><span>Retorno</span><b>41</b></button><button class="opcao" type="button" aria-pressed="false" data-grupo="tipo" data-valor="PAS"><span>Passarela</span><b>12</b></button><button class="opcao" type="button" aria-pressed="false" data-grupo="tipo" data-valor="PIN"><span>Passagem inferior</span><b>7</b></button><button class="opcao" type="button" aria-pressed="false" data-grupo="tipo" data-valor="OAE"><span>Obra de arte especial</span><b>11</b></button><button class="opcao" type="button" aria-pressed="false" data-grupo="tipo" data-valor="PON"><span>Ponto de ônibus</span><b>12</b></button></div>
   </div>
-  <footer><p>Sem seleção, o mapa mostra todas as obras. O número ao lado é a quantidade de obras.</p></footer>
+  <div class="acoes">
+    <button class="acao cheia" id="tudo" type="button">Mostrar tudo</button>
+    <button class="acao" id="limpar" type="button">Limpar filtros</button>
+  </div>
+  <footer><p>Mostrar tudo marca todas as opções; clique em uma para tirar do mapa. Sem seleção, o mapa mostra todas as obras.</p></footer>
 </aside>
 <main class="mapa">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 842 1191">
@@ -128,6 +135,7 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 const OBRAS = {"Z01-DPL01": [0.64, 0], "Z01-MAN01": [0.44, 0], "Z01-MAS01": [0.43, 0], "Z01-DDE01": [0, 1], "Z01-MAS02": [1.34, 0], "Z01-OAE01": [0, 1], "Z01-MAN02": [1.2, 0], "Z01-DPL02": [1.04, 0], "Z01-PAS01": [0, 1], "Z01-PON01": [0, 2], "Z01-DNI01": [0, 1], "Z01-FAD01": [0.49, 0], "Z01-FAD02": [0.63, 0], "Z01-FAD03": [0.62, 0], "Z01-FAD04": [1.92, 0], "Z01-FAD05": [0.8, 0], "Z01-FAD06": [0.7, 0], "Z01-DNI02": [0, 1], "Z01-DNI03": [0, 1], "Z01-DDE02": [0, 1], "Z01-OAE02": [0, 1], "Z01-DNI04": [0, 1], "Z01-PIN01": [0, 1], "Z02-DNI01": [0, 1], "Z02-CTR01": [0.43, 0], "Z02-DNI02": [0, 1], "Z02-RET01": [0, 1], "Z02-OAE01": [0, 1], "Z02-DNI03": [0, 1], "Z02-DNI04": [0, 1], "Z02-RET02": [0, 1], "Z02-DNI05": [0, 1], "Z03-RET01": [0, 1], "Z03-RET02": [0, 1], "Z03-DNI01": [0, 1], "Z03-MAN01.1": [1.38, 0], "Z03-MAS01.1": [1.38, 0], "Z03-MAN01.2": [0.93, 0], "Z03-MAS01.2": [0.93, 0], "Z03-DDE01": [0, 1], "Z03-PIN01": [0, 1], "Z03-DNI02": [0, 1], "Z03-RET03": [0, 1], "Z03-DNI03": [0, 1], "Z03-DNI04": [0, 1], "Z04-RET01": [0, 1], "Z04-RET02": [0, 1], "Z04-MAS01.1": [2.74, 0], "Z04-MAN01": [0.85, 0], "Z04-MAN02.1": [0.97, 0], "Z04-DDE01": [0, 1], "Z04-PIN01": [0, 1], "Z04-MAN02.2": [5.03, 0], "Z04-MAS01.2": [4.82, 0], "Z04-MOP01": [1.18, 0], "Z04-MOP02": [1.18, 0], "Z04-DNI01": [0, 1], "Z04-MOP03": [1.99, 0], "Z04-MOP04": [2.15, 0], "Z04-RET03": [0, 1], "Z04-MOP05": [2.38, 0], "Z04-MOP06": [2.61, 0], "Z04-MOP07": [0.23, 0], "Z04-RET04": [0, 1], "Z04-MOP08": [1.15, 0], "Z04-MOP09": [0.3, 0], "Z04-DNI02": [0, 1], "Z04-MOP10": [1.96, 0], "Z04-MOP11": [2.41, 0], "Z04-RET05": [0, 1], "Z04-MOP12": [3.21, 0], "Z04-MOP13": [2.24, 0], "Z04-RET06": [0, 1], "Z04-MOP14": [0.89, 0], "Z04-MOP15": [0.62, 0], "Z04-MOP16": [8.23, 0], "Z04-MOP17": [8.41, 0], "Z04-MAN03": [0.87, 0], "Z04-MAS02": [0.6, 0], "Z04-RET07": [0, 1], "Z04-MOP18.1": [3.34, 0], "Z04-MOP19.1": [3.28, 0], "Z04-MOP18.2": [0.68, 0], "Z04-MOP19.2": [0.68, 0], "Z04-DNI03": [0, 1], "Z04-RET08": [0, 1], "Z05-DPL01.1": [1.73, 0], "Z05-RET01": [0, 1], "Z05-PAS01": [0, 1], "Z05-PON01": [0, 2], "Z05-MAN01.1": [0.54, 0], "Z05-MAS01.1": [0.52, 0], "Z05-DPL01.2": [2.92, 0], "Z05-DDE01": [0, 1], "Z05-DPL01.3": [0.8, 0], "Z05-MAN01.2": [2.13, 0], "Z05-MAS01.2": [2.13, 0], "Z05-PAS02": [0, 1], "Z05-PON02": [0, 2], "Z05-DDE02": [0, 1], "Z05-PIN01": [0, 1], "Z05-PAS03": [0, 1], "Z05-PON03": [0, 2], "Z05-RET02": [0, 1], "Z05-RET03": [0, 1], "Z05-DPL02.1": [43.24, 0], "Z05-RET04": [0, 1], "Z05-RET05": [0, 1], "Z05-RET06": [0, 1], "Z05-DPL02.2": [0.86, 0], "Z05-MAN02": [0.65, 0], "Z05-PAS04": [0, 1], "Z05-PON04": [0, 2], "Z05-OAE01": [0, 1], "Z05-MAN03": [0.41, 0], "Z05-PAS05": [0, 1], "Z05-PON05": [0, 2], "Z05-RET07": [0, 1], "Z05-OAE02": [0, 1], "Z05-RET08": [0, 1], "Z05-PAS06": [0, 1], "Z05-PON06": [0, 2], "Z05-RET09": [0, 1], "Z05-RET10": [0, 1], "Z05-PAS07": [0, 1], "Z05-PON07": [0, 2], "Z05-RET11": [0, 1], "Z05-OAE03": [0, 1], "Z05-OAE04": [0, 1], "Z05-RET12": [0, 1], "Z05-MAS02.1": [1.67, 0], "Z05-MAN04.1": [1.65, 0], "Z05-MAN04.2": [1.58, 0], "Z05-MAS02.2": [1.59, 0], "Z05-PAS08": [0, 1], "Z05-PON08": [0, 2], "Z05-PIN02": [0, 1], "Z05-DDE03": [0, 1], "Z05-PAS09": [0, 1], "Z05-PON09": [0, 2], "Z06-DPL01.1": [16.38, 0], "Z06-PAS01": [0, 1], "Z06-PON01": [0, 2], "Z06-RET01": [0, 1], "Z06-DPL01.2": [0.99, 0], "Z06-RET02": [0, 1], "Z06-RET03": [0, 1], "Z06-PAS02": [0, 1], "Z06-PON02": [0, 2], "Z06-RET04": [0, 1], "Z06-MAN01": [1.56, 0], "Z06-RET05": [0, 1], "Z06-MAS01.1": [2.06, 0], "Z06-MAN02.1": [2.02, 0], "Z06-MAN02.2": [0.57, 0], "Z06-MAS01.2": [0.57, 0], "Z06-DDE01": [0, 1], "Z06-PIN01": [0, 1], "Z06-DPL02": [14.99, 0], "Z06-RET06": [0, 1], "Z06-RET07": [0, 1], "Z06-RET08": [0, 1], "Z06-OAE01": [0, 1], "Z06-MAS02": [0.96, 0], "Z06-RET09": [0, 1], "Z06-RET10": [0, 1], "Z06-DPL03.1": [6.31, 0], "Z06-OAE02": [0, 1], "Z06-RET11": [0, 1], "Z06-DPL03.2": [1.25, 0], "Z06-RET12": [0, 1], "Z07-DPL01": [17.06, 0], "Z07-RET01": [0, 1], "Z07-RET02": [0, 1], "Z08-CTO01": [7.11, 0], "Z08-DDE01": [0, 1], "Z08-OAE01": [0, 1], "Z08-DDE02": [0, 1], "Z08-PIN01": [0, 1], "Z08-DDE03": [0, 1], "Z08-OAE02": [0, 1], "Z05-MOP01.1": [1.62, 0], "Z05-MOP01.2": [0.86, 0], "Z06-MOP01": [15.63, 0], "Z06-MOP02": [0.52, 0], "Z06-MOP03": [9.69, 0], "Z06-MOP04": [5.0, 0], "Z06-MOP05.1": [6.31, 0], "Z06-MOP05.2": [1.25, 0], "Z07-MOP01": [17.06, 0], "Z03-RET04": [0, 1], "Z03-RET05": [0, 1]};
 const estado = { ano: new Set(), tipo: new Set() };
 const obras = [...document.querySelectorAll('.obra')];
+const opcoes = [...document.querySelectorAll('.opcao')];
 const el = (id) => document.getElementById(id);
 const resumo = el('resumo'), limpar = el('limpar'), dica = el('dica'), painel = el('painel');
 const abrir = el('abrir'), ativos = el('ativos');
@@ -144,7 +152,8 @@ function aplicar() {
     n += 1; km += ext; un += qtd;
   }
   const total = estado.ano.size + estado.tipo.size;
-  limpar.hidden = !total;
+  limpar.disabled = !total;
+  el('tudo').disabled = total === opcoes.length;
   ativos.hidden = !total;
   ativos.textContent = total;
   resumo.textContent = n
@@ -176,11 +185,15 @@ painel.addEventListener('click', (e) => {
   aplicar();
 });
 
-limpar.addEventListener('click', () => {
-  estado.ano.clear(); estado.tipo.clear();
-  document.querySelectorAll('.opcao').forEach((c) => c.setAttribute('aria-pressed', 'false'));
+function marcar(ligar) {
+  for (const c of opcoes) {
+    ligar ? estado[c.dataset.grupo].add(c.dataset.valor) : estado[c.dataset.grupo].delete(c.dataset.valor);
+    c.setAttribute('aria-pressed', String(ligar));
+  }
   aplicar();
-});
+}
+el('tudo').addEventListener('click', () => marcar(true));
+limpar.addEventListener('click', () => marcar(false));
 
 const svg = document.querySelector('.mapa svg');
 svg.addEventListener('pointermove', (e) => {
