@@ -84,6 +84,13 @@ button:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
   .contas { display: none; }
   .cmd { padding: 0 12px; }
 }
+/* Celular deitado: pouca altura. Controle em uma linha só e ficha estreita; o mapa fica ao lado da ficha. */
+@media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
+  .tempo { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 6px 12px; }
+  .ficha { width: min(300px, 42%); }
+  .titulo { min-height: 0; }
+  .titulo h1 { font-size: 18px; }
+}
 @media (prefers-reduced-motion: reduce) { .obra, .seg i::after { transition: none; } }
 </style>
 </head>
@@ -301,8 +308,9 @@ let desloc = [0, 0], pegada = null;
 function moverControle(dx, dy) {
   const r = tempo.getBoundingClientRect();
   const x0 = r.left - desloc[0], y0 = r.top - desloc[1];   // posição do canto, sem deslocamento
-  desloc = [Math.min(Math.max(dx, BORDA_TELA - x0), window.innerWidth - r.width - BORDA_TELA - x0),
-            Math.min(Math.max(dy, BORDA_TELA - y0), window.innerHeight - r.height - BORDA_TELA - y0)];
+  // Arredonda: largura fracionada da tela (celular) não pode contar como controle arrastado.
+  desloc = [Math.round(Math.min(Math.max(dx, BORDA_TELA - x0), window.innerWidth - r.width - BORDA_TELA - x0)),
+            Math.round(Math.min(Math.max(dy, BORDA_TELA - y0), window.innerHeight - r.height - BORDA_TELA - y0))];
   solto = desloc[0] !== 0 || desloc[1] !== 0;
   tempo.style.transform = solto ? `translate(${desloc[0]}px, ${desloc[1]}px)` : '';
 }
