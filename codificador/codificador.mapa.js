@@ -81,8 +81,8 @@
   const thsDaZona = {};
   G.ths.forEach(t => {
     const linha = L.polyline(t.g.c, { pane: 'ths', color: '#fff', weight: 1.5, opacity: 0.9, dashArray: '2 6', interactive: false });
-    linhasTh[`${t.zona}|${t.pasta}`] = linha;
-    (thsDaZona[t.zona] = thsDaZona[t.zona] || []).push(t);
+    if (t.pasta) linhasTh[t.pasta] = linha;  // a pasta não se repete; em TH dividido ela vale para as duas zonas
+    for (const z of C.zonasDoTh(D, D.ths.find(x => x.th === t.th))) (thsDaZona[z] = thsDaZona[z] || []).push(t);
     camThs.addLayer(linha);
   });
   const PX_TH = 24;
@@ -248,7 +248,7 @@
       return;
     }
     if (det.zona) mostrarZona(det.zona); else ficha.hidden = true;
-    const th = det.thPasta && linhasTh[`${det.zona}|${det.thPasta}`];
+    const th = det.thPasta && linhasTh[det.thPasta];
     if (th) {
       L.polyline(th.getLatLngs(), { pane: 'sel', color: '#F5BA00', weight: 10, opacity: 0.5, interactive: false }).addTo(camSel);
       enquadrar(th.getBounds());

@@ -128,15 +128,26 @@
     return faixas[0].concat(faixas[1]);
   }
 
+  /** Zonas que o TH toca. O TH pode ser dividido entre duas zonas; `th.zona` guarda só uma delas. */
+  function zonasDoTh(dados, th) {
+    const tocadas = (dados.zonas || [])
+      .filter(z => z.rodovia === th.rodovia && z.kmIni < th.kmFim && z.kmFim > th.kmIni)
+      .map(z => z.id);
+    return tocadas.length ? tocadas : [th.zona];
+  }
+
   /** TH que contém o km na rodovia (local informado à mão). Intervalo semiaberto [início, fim):
       o km de fronteira fica no TH que começa nele; o fim do último TH da rodovia vale como dentro.
-      O TH vem com `pasta` nula quando não tem obra de projeto (ou só edificação): não há pasta Ano-TH no CDE. */
+      O TH vem com `pasta` nula quando não tem obra de projeto (ou só edificação): não há pasta Ano-TH no CDE.
+      A zona devolvida é a do km: em TH dividido entre duas zonas ela muda no corte. */
   function localizarTH(dados, rodovia, km) {
     const k = Number(km);
     const daRodovia = dados.ths.filter(s => s.rodovia === rodovia);
-    return daRodovia.find(s => k >= s.kmIni && k < s.kmFim)
-      || daRodovia.find(s => k === s.kmFim && !daRodovia.some(o => o.kmIni === s.kmFim))
-      || null;
+    const th = daRodovia.find(s => k >= s.kmIni && k < s.kmFim)
+      || daRodovia.find(s => k === s.kmFim && !daRodovia.some(o => o.kmIni === s.kmFim));
+    if (!th) return null;
+    const zona = (dados.zonas || []).find(z => z.rodovia === rodovia && k >= z.kmIni && k < z.kmFim);
+    return { ...th, zona: zona ? zona.id : th.zona };
   }
 
   /** km digitado: até 3 dígitos inteiros e 3 decimais, vírgula ou ponto. Vazio = null; inválido = NaN. */
@@ -187,7 +198,7 @@
   }
 
   const api = { CONCESSIONARIA, BIBLIOTECAS, blocoLocal, identificador, normSeq, normRev, montar, blocos, caminho,
-                normalizar, filtrar, localizarTH, FAMILIAS, familia, lerKm, fmtKm, faixaSnv, thsDaZona, semTraco, lerDadosArquivo, SEM_TH };
+                normalizar, filtrar, localizarTH, zonasDoTh, FAMILIAS, familia, lerKm, fmtKm, faixaSnv, thsDaZona, semTraco, lerDadosArquivo, SEM_TH };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else raiz.CCSCore = api;
 })(this);
